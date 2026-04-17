@@ -37,7 +37,7 @@ NO devuelvas bloques de código en markdown, solo el JSON puro para poder hacer 
     `.trim();
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.0-flash", // Assuming this is the equivalent for Gemini 3 Flash Preview as per specs
+      model: "gemini-3-flash-preview", // The exact model string available in the API
       contents: prompt,
       config: {
         responseMimeType: "application/json",
