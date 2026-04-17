@@ -45,7 +45,7 @@ NO devuelvas bloques de código en markdown, solo el JSON puro para poder hacer 
       }
     });
 
-    const text = response.text();
+    const text = response.text || "";
     // In case the model still returns markdown ticks, let's strip them
     const jsonStr = text.replace(/^```json/g, "").replace(/```$/g, "").trim();
 

@@ -18,6 +18,7 @@ const unsplash = createApi({
   accessKey: process.env.UNSPLASH_ACCESS_KEY || "",
 });
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapToDestination(photo: any): Destination {
   return {
     id: photo.id,
@@ -34,7 +35,7 @@ function mapToDestination(photo: any): Destination {
       name: photo.user.name,
       username: photo.user.username,
     },
-    tags: photo.tags?.map((t: any) => t.title) || [],
+    tags: photo.tags?.map((t: { title: string }) => t.title) || [],
     location: photo.location?.name,
     cityName: photo.location?.city || "Desconocido",
     gridTitle: photo.location?.name || photo.location?.city || "Destino de Viaje",
@@ -113,7 +114,7 @@ export async function fetchRelated(location?: string, tags?: string[]): Promise<
     
     const photos = Array.isArray(result.response) ? result.response : [result.response];
     return photos.map(mapToDestination);
-  } catch (error) {
+  } catch {
     return [];
   }
 }
