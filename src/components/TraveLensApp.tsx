@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import { Search, Sparkles, MapPin, Heart, Compass, Star } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
@@ -245,13 +243,13 @@ export default function TraveLensApp() {
                   role="listitem"
                   aria-label={`Destino: ${dest.title}`}
                 >
-                  <div className="relative w-full aspect-[4/3]">
-                    <Image
+                  <div className="relative w-full aspect-[4/3] overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
                       src={dest.urls.small}
                       alt={dest.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
-                      unoptimized
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      style={{ minHeight: "200px" }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
@@ -278,20 +276,20 @@ export default function TraveLensApp() {
                   </div>
 
                   <div className="p-4 flex gap-2">
-                    <Link
+                    <a
                       href={`/destination/${dest.id}`}
                       className="flex-1 text-center text-sm font-medium py-2 px-4 rounded-lg bg-[#1a4b9c] text-white hover:bg-[#1a4b9c]/90 transition-colors"
                       aria-label={`Ver detalles de ${dest.title}`}
                     >
                       Ver destino
-                    </Link>
+                    </a>
                     <button
                       onClick={() => generateItinerary(dest)}
                       className="flex items-center gap-1.5 text-sm font-medium py-2 px-4 rounded-lg border border-[#1a4b9c] text-[#1a4b9c] hover:bg-blue-50 transition-colors"
                       aria-label={`Generar itinerario con IA para ${dest.title}`}
                     >
                       <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                      IA
+                      Generar IA
                     </button>
                   </div>
                 </article>
@@ -326,13 +324,13 @@ export default function TraveLensApp() {
                     className="group relative overflow-hidden rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 bg-muted"
                     role="listitem"
                   >
-                    <div className="relative w-full aspect-[4/3]">
-                      <Image
+                    <div className="relative w-full aspect-[4/3] overflow-hidden">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={dest.urls.small}
                         alt={dest.title}
-                        fill
-                        className="object-cover"
-                        unoptimized
+                        className="w-full h-full object-cover"
+                        style={{ minHeight: "200px" }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                       <div className="absolute bottom-0 left-0 right-0 p-5">
@@ -397,21 +395,18 @@ export default function TraveLensApp() {
             {selectedDest && !loadingAI && (
               <div className="space-y-6">
                 <div className="rounded-2xl overflow-hidden shadow-xl border border-border/20">
-                  <div className="relative h-48">
-                    <Image
+                  <div className="relative h-48 overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
                       src={selectedDest.urls.regular}
                       alt={selectedDest.title}
-                      fill
-                      className="object-cover"
-                      unoptimized
+                      className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#1a4b9c]/90 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs font-bold tracking-widest text-white/70 uppercase">
-                          IA Generado
-                        </span>
-                      </div>
+                      <span className="text-xs font-bold tracking-widest text-white/70 uppercase block mb-1">
+                        IA Generado
+                      </span>
                       <h3 className="text-2xl font-bold text-white">
                         Itinerario: {selectedDest.cityName || selectedDest.title}
                       </h3>
