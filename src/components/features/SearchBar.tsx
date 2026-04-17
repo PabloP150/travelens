@@ -34,10 +34,10 @@ export function SearchBar() {
         <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground/70" aria-hidden="true" />
         <Input
           type="search"
-          placeholder="Busca un destino... (ej. Kyoto, Paris)"
+          placeholder="Busca tu próxima aventura..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="pl-12 rounded-full bg-background/50 backdrop-blur-xl border-primary/20 focus-visible:ring-primary shadow-xl h-14 text-lg w-full transition-all hover:bg-background/80"
+          className="pl-12 rounded-full bg-white/90 backdrop-blur-xl border-gray-200 focus-visible:ring-blue-500 shadow-sm hover:shadow-md h-12 text-base w-full transition-all hover:bg-white"
           aria-label="Caja de búsqueda de destinos"
         />
       </div>
