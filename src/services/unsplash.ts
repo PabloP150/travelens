@@ -104,7 +104,7 @@ export async function fetchRelated(location?: string, tags?: string[]): Promise<
   try {
     const result = await unsplash.photos.getRandom({
       query,
-      count: 4,
+      count: 8,
       orientation: "squarish",
     });
 
